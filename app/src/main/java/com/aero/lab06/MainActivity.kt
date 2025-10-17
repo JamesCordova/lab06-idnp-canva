@@ -16,7 +16,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.res.Configuration
-import androidx.compose.animation.animateColor
 import androidx.compose.animation.core.*
 import com.aero.lab06.ui.theme.Lab06Theme
 
@@ -27,7 +26,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             Lab06Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    AppNavigation(modifier = Modifier.padding(innerPadding))
+                    AppNavigation()
                 }
             }
         }
@@ -35,7 +34,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun AppNavigation(modifier: Modifier = Modifier) {
+fun AppNavigation() {
     var currentScreen by remember { mutableStateOf<Screen>(Screen.First) }
 
     when (val screen = currentScreen) {
@@ -252,29 +251,7 @@ fun ThirdScreen(onBack: () -> Unit) {
         label = "sizeAnimation"
     )
 
-    val animatedColor by infiniteTransition.animateColor(
-        initialValue = Color(0xFF6200EE),
-        targetValue = Color(0xFF03DAC5),
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 2000, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "colorAnimation"
-    )
-
-    val animatedAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.5f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1000, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "alphaAnimation"
-    )
-
     val currentSize = if (isAnimating) animatedSize else 100f
-    val currentColor = if (isAnimating) animatedColor else Color(0xFF6200EE)
-    val currentAlpha = if (isAnimating) animatedAlpha else 1f
 
     Column(
         modifier = Modifier
@@ -295,7 +272,7 @@ fun ThirdScreen(onBack: () -> Unit) {
                 .padding(16.dp)
         ) {
             drawCircle(
-                color = currentColor.copy(alpha = currentAlpha),
+                color = Color(0xFF6200EE),
                 radius = currentSize
             )
         }
